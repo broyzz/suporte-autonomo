@@ -1,0 +1,41 @@
+[project]
+name = "suporte-autonomo"
+version = "0.1.0"
+description = "Agente de IA que resolve chamados de TI com RAG corretivo, verificação e aprovação humana"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi[standard]>=0.168.5",
+    "fastembed>=0.10.0",
+    "langgraph>=1.3.6",
+    "langgraph-checkpoint-sqlite>=3.2.0",
+    "numpy>=2.5.5",
+    "pydantic-ai-slim[google,openai]>=2.84.0",
+    "pydantic-settings>=2.16.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/suporte_autonomo"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+files = ["src"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
